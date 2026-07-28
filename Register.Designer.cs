@@ -282,6 +282,7 @@
             this.Controls.Add(this.ChkBxPswrd);
             this.Controls.Add(this.PicBxComputer);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
             this.Name = "FormRegister";
             this.Text = "Register";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FormRegister_FormClosing);

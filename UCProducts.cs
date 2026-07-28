@@ -12,6 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ComputerShopMS.Services;
 
 namespace ComputerShopMS
 {
@@ -320,11 +321,16 @@ namespace ComputerShopMS
 
         private bool CheckEmptyFields()
         {
-            if (string.IsNullOrEmpty(TxtBxProd.Text) || CmbBxCategory.SelectedIndex == -1 || CmbBxBrand.SelectedIndex == -1 || CmbBxStatus.SelectedIndex == -1 || NUDStock.Value == 0 || NUDPrice.Value == 0 || PicBxProd.Image == null)
-            {
-                return true;
-            }
-            return false;
+            bool IsValid = ProductValidationService.IsProductValid(
+                TxtBxProd.Text,
+                CmbBxCategory.SelectedIndex != -1,
+                CmbBxBrand.SelectedIndex != -1,
+                CmbBxStatus.SelectedIndex != -1,
+                NUDStock.Value,
+                NUDPrice.Value,
+                PicBxProd.Image != null);
+
+            return !IsValid;
         }
         
 
@@ -380,6 +386,7 @@ namespace ComputerShopMS
                             CmbBxProd.Items.Add(prod);
                         }
                     }
+                    
                 }
                 catch (Exception ex)
                 {
@@ -409,7 +416,6 @@ namespace ComputerShopMS
                                 CmbBxCategory.Items.Add(category);
                             }
                         }
-                        
                     }
                 }
                 catch (Exception ex)
